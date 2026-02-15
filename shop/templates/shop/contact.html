@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+{% block title %}Контакти • VimarBg{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-extrabold">Контакти</h1>
+<p class="mt-2 text-slate-600">Обади се или изпрати запитване. Отговаряме бързо.</p>
+
+<div class="mt-8 grid lg:grid-cols-2 gap-6">
+  <div class="rounded-3xl bg-white border border-slate-200 p-7 shadow-sm">
+    <div class="text-lg font-bold">VimarBg</div>
+    <div class="mt-4 space-y-2 text-slate-700">
+      <div><b>Телефон:</b> <a class="underline" href="tel:+359898624530">+359 898 624 530</a></div>
+      <div><b>Имейл:</b> <a class="underline" href="mailto:vimarbulgaria@gmail.com">vimarbulgaria@gmail.com</a></div>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 gap-3">
+      <a class="px-4 py-3 rounded-2xl bg-slate-900 text-white font-semibold text-center hover:bg-slate-800"
+         href="tel:+359898624530">📞 Обади се</a>
+
+      <a class="px-4 py-3 rounded-2xl bg-white border border-slate-300 font-semibold text-center hover:bg-slate-50"
+         href="mailto:vimarbulgaria@gmail.com?subject=Запитване от сайта">✉️ Имейл</a>
+
+      <a class="px-4 py-3 rounded-2xl bg-white border border-slate-300 font-semibold text-center hover:bg-slate-50"
+         href="viber://chat?number=%2B359898624530">Viber</a>
+
+      <a class="px-4 py-3 rounded-2xl bg-white border border-slate-300 font-semibold text-center hover:bg-slate-50"
+         href="https://wa.me/359898624530?text=Здравейте!%20Пиша%20от%20сайта.">WhatsApp</a>
+    </div>
+
+    <p class="mt-4 text-xs text-slate-500">
+      * copyright by Diana.
+    </p>
+  </div>
+
+  <div class="rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+    <!-- Map placeholder: replace src with your exact Google Maps embed -->
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2953.7927237095837!2d24.721510272692864!3d42.240241033064116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14acd34be66c86d7%3A0xf438aee4b1fdb31d!2z0JLQmNCc0JDQoCDQkdCT!5e0!3m2!1sen!2sbg!4v1771139771721!5m2!1sen!2sbg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "shop/base.html" %}
+{% load currency %}
+
+<form method="get" class="mb-5">
+  <select name="sort" onchange="this.form.submit()"
+          class="rounded-xl border border-slate-200 bg-white px-3 py-2">
+    <option value="new" {% if sort == 'new' %}selected{% endif %}>Най-нови</option>
+    <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+    <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+  </select>
+</form>
+
+
+
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<h1>{{ category.name }}</h1>
+<div class="grid">
+
+  <div class="mt-8 flex items-center justify-center gap-2">
+  {% if page_obj.has_previous %}
+    <a class="px-4 py-2 rounded-xl border bg-white hover:bg-slate-50"
+       href="?sort={{ sort }}&page={{ page_obj.previous_page_number }}">← Назад</a>
+  {% endif %}
+
+  <span class="text-sm text-slate-600">
+    Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}
+  </span>
+
+  {% if page_obj.has_next %}
+    <a class="px-4 py-2 rounded-xl border bg-white hover:bg-slate-50"
+       href="?sort={{ sort }}&page={{ page_obj.next_page_number }}">Напред →</a>
+  {% endif %}
+</div>
+
+
+  {% for p in page_obj %}
+    <div class="card">
+      {% if p.main_image %}<img src="{{ p.main_image.url }}" alt="{{ p.name }}">{% endif %}
+      <div class="p">
+        <h3>{{ p.name }}</h3>
+        {% if p.price %}
+        <div><b><div class="text-sm font-extrabold text-slate-900 whitespace-nowrap">
+          € {{ p.price|bgn_to_eur }}
+          <span class="text-slate-500 font-semibold">({{ p.price }} лв)</span>
+        </div></b></div>
+        {% endif %}
+        <div class="muted">{{ p.short_description }}</div>
+        <p><a class="btn" href="{% url 'shop:product_detail' p.slug %}">Детайли</a></p>
+      </div>
+    </div>
+  {% empty %}
+    <p>Няма продукти в тази категория.</p>
+  {% endfor %}
+</div>
+{% endblock %}

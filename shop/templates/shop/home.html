@@ -1,0 +1,204 @@
+{% extends "shop/base.html" %}
+{% load currency %}
+{% block title %}Начало • VimarBg{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-red-700 text-white p-8 md:p-12 shadow-xl overflow-hidden relative">
+  <div class="absolute -right-20 -top-20 w-64 h-64 bg-red-500/30 blur-3xl"></div>
+  <div class="absolute -left-24 -bottom-24 w-64 h-64 bg-white/10 blur-3xl"></div>
+
+  <div class="max-w-3xl relative">
+    <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-2 text-sm">
+      <span class="font-semibold">ВИМАР БГ ООД</span>
+      <span class="opacity-75">• дървен материал • строителни материали</span>
+    </div>
+
+    <h1 class="mt-5 text-3xl md:text-5xl font-extrabold leading-tight">
+      Търговия на едро и дребно с дървен материал и строителни материали
+    </h1>
+
+    <p class="mt-4 text-white/85 text-base md:text-lg">
+      Над 15 години опит. Бързо обслужване, коректност и удобен достъп до склада.
+    </p>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="{% url 'shop:category_list' %}"
+         class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-semibold hover:bg-slate-100">
+        Разгледай каталога
+      </a>
+      <a href="tel:+359898624530"
+         class="px-5 py-3 rounded-2xl bg-red-600 text-white font-semibold hover:bg-red-700">
+        📞 +359 898 624 530
+      </a>
+      <a href="{% url 'shop:contact' %}"
+         class="px-5 py-3 rounded-2xl bg-white/10 border border-white/20 font-semibold hover:bg-white/15">
+        Контакти
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="mt-10 grid lg:grid-cols-3 gap-6">
+  <!-- About -->
+  <div class="lg:col-span-2 rounded-3xl bg-white border border-slate-200 p-7 shadow-sm">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-extrabold">За ВИМАР БГ ООД</h2>
+        <p class="mt-2 text-slate-600">
+          Българска компания, основана през 2008 г., специализирана в търговия на едро и дребно с дървен материал и строителни материали.
+        </p>
+      </div>
+      <div class="hidden sm:flex items-center justify-center rounded-2xl bg-red-50 border border-red-100 px-4 py-3">
+        <div class="text-center">
+          <div class="text-2xl font-extrabold text-red-700">15+</div>
+          <div class="text-xs font-semibold text-red-700/80">години опит</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+        <div class="font-bold">📍 Локация</div>
+        <div class="mt-1 text-slate-700">
+          с. Труд, обл. Пловдив<br>
+          Карловско шосе 52
+        </div>
+        <div class="mt-2 text-sm text-slate-500">Удобен достъп и голяма паркинг площ.</div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+        <div class="font-bold">🚚 Обслужване</div>
+        <div class="mt-1 text-slate-700">
+          Бързо съдействие по телефон и имейл.
+        </div>
+        <div class="mt-2 text-sm text-slate-500">Цени и наличности се потвърждават при запитване.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company data card -->
+  <div class="rounded-3xl bg-slate-950 text-white p-7 shadow-sm border border-slate-800">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-extrabold">Данни за фирмата</h3>
+      <span class="px-3 py-1 rounded-full bg-red-600 text-sm font-semibold">ООД</span>
+    </div>
+
+    <div class="mt-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div class="text-white/70 text-sm">Наименование</div>
+        <div class="font-semibold text-right">ВИМАР БГ ООД</div>
+      </div>
+
+      <div class="h-px bg-white/10"></div>
+
+      <div class="flex items-start justify-between gap-4">
+        <div class="text-white/70 text-sm">ЕИК</div>
+        <div class="font-semibold text-right">200018510</div>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <div class="text-white/70 text-sm">ДДС №</div>
+        <div class="font-semibold text-right">BG200018510</div>
+      </div>
+
+      <div class="flex items-start justify-between gap-4">
+        <div class="text-white/70 text-sm">Основана</div>
+        <div class="font-semibold text-right">31.01.2008</div>
+      </div>
+
+      <div class="h-px bg-white/10"></div>
+
+      <a href="{% url 'shop:contact' %}"
+         class="block text-center px-4 py-3 rounded-2xl bg-white/10 border border-white/15 font-semibold hover:bg-white/15">
+        Пишете ни / Обадете се
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!--search by product-->
+<form method="get" class="mt-6 flex gap-2 max-w-xl">
+  <input name="q" value="{{q|default:''}}"
+    class="w-full rounded-2xl border-slate-200 bg-white px-4 py-3"
+    placeholder="Търси продукт (пример: дъски, цимент, лепило)...">
+<button class="px-5 py-3 rounded-2xl bg-slate-900 text-white font-semibold hover:bg-slate-800">
+  Търси
+</button>
+
+</form>
+
+<!-- Categories -->
+<section class="mt-10">
+  <div class="flex items-end justify-between gap-4">
+    <h2 class="text-2xl font-bold">Категории</h2>
+    <a class="text-sm font-semibold text-slate-700 hover:underline" href="{% url 'shop:category_list' %}">
+      Всички категории →
+    </a>
+  </div>
+
+  <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for c in categories %}
+      <a href="{% url 'shop:product_list' c.slug %}" class="group">
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-lg">{{ c.name }}</div>
+            <div class="text-slate-400 group-hover:text-slate-700 transition">→</div>
+          </div>
+          <div class="mt-2 text-sm text-slate-600">Разгледай всички продукти в категорията</div>
+          <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-900">
+            Виж продукти
+            <span class="opacity-60 group-hover:opacity-100">›</span>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p class="text-slate-600">Няма категории.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Latest products -->
+<section class="mt-12">
+  <h2 class="text-2xl font-bold">Последни продукти</h2>
+
+  <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for p in products %}
+      <a href="{% url 'shop:product_detail' p.slug %}" class="group">
+        <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+          {% if p.main_image %}
+            <img src="{{ p.main_image.url }}" alt="{{ p.name }}" class="h-52 w-full object-cover">
+          {% else %}
+            <div class="h-52 bg-slate-100"></div>
+          {% endif %}
+
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-lg leading-snug">{{ p.name }}</div>
+              {% if p.price %}
+                <div class="text-sm font-extrabold text-slate-900 whitespace-nowrap">
+                  € {{ p.price|bgn_to_eur }}
+                  <span class="text-slate-500 font-semibold">({{ p.price }} лв)</span>
+                </div>
+              {% endif %}
+            </div>
+
+            {% if p.short_description %}
+              <div class="mt-2 text-sm text-slate-600 line-clamp-2">{{ p.short_description }}</div>
+            {% endif %}
+
+            <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
+              Детайли <span class="opacity-60 group-hover:opacity-100">→</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p class="text-slate-600">Няма продукти.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
