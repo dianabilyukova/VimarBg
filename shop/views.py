@@ -80,19 +80,22 @@ def product_detail(request, slug):
             message = form.cleaned_data["message"]
 
             subject = f"Запитване за: {product.name}"
+
+            link = request.build_absolute_url()
+
             body = (
                 f"Име: {name}\n"
                 f"Телефон: {phone}\n"
                 f"Продукт: {product.name}\n"
-                f"Линк: http://127.0.0.1:8000/product/{product.slug}/\n\n"
+                f"Линк: {link}/\n\n"
                 f"Съобщение:\n{message}\n"
             )
 
             send_mail(
                 subject=subject,
                 message=body,
-                from_email=getattr(settings, "DEFAULT_FROM_EMAIL", None),
-                recipient_list=["vimarbulgaria@gmail.com"],
+                from_email=settings.DEFAULT_FROM_EMAIL or settings.EMAIL_HOST_USER,
+                recipient_list=[settings.EMAIL_HOST_USER],
                 fail_silently=False,
             )
 
@@ -109,6 +112,43 @@ def product_detail(request, slug):
         {"product": product, "gallery": gallery, "form": form},
     )
 
+from django.conf import settings
+from django.core.mail import send_mail
+from django.shortcuts import render, redirect
+from django.contrib import messages
+
 def contact(request):
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        email = request.POST.get("email", "").strip()
+        message = request.POST.get("message", "").strip()
+
+        if not message:
+            messages.error(request, "Моля, напиши съобщение.")
+            return redirect("shop:contact")
+
+        subject = f"Запитване от сайта (Контакти): {name or 'без име'}"
+        body = (
+            f"Име: {name}\n"
+            f"Телефон: {phone}\n"
+            f"Имейл: {email}\n\n"
+            f"Съобщение:\n{message}\n"
+        )
+
+        send_mail(
+            subject,
+            body,
+            settings.DEFAULT_FROM_EMAIL or settings.EMAIL_HOST_USER,
+            [settings.EMAIL_HOST_USER],
+            fail_silently=False,
+        )
+
+        
+
+        messages.success(request, "Запитването е изпратено успешно! Ще се свържем с вас.")
+        return redirect("shop:contact")
+
     return render(request, "shop/contact.html")
+
 

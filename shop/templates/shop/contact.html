@@ -27,6 +27,28 @@
          href="https://wa.me/359898624530?text=Здравейте!%20Пиша%20от%20сайта.">WhatsApp</a>
     </div>
 
+    <form method="post" class="mt-6 grid gap-3">
+  {% csrf_token %}
+
+  <input name="name" placeholder="Име"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <input name="phone" placeholder="Телефон"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <input type="email" name="email" placeholder="Имейл"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <textarea name="message" rows="5" placeholder="Съобщение"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"></textarea>
+
+  <button type="submit"
+    class="rounded-xl bg-slate-900 px-4 py-2 text-white font-semibold hover:bg-slate-800">
+    Изпрати запитване
+  </button>
+</form>
+
+
     <p class="mt-4 text-xs text-slate-500">
       * copyright by Diana.
     </p>

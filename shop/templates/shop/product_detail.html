@@ -75,7 +75,7 @@
       <hr class="my-6">
 
 <h2 class="text-xl font-bold">Запитване</h2>
-<form method="post" class="mt-4 grid gap-4">
+<!-- <form method="post" class="mt-4 grid gap-4">
   {% csrf_token %}
 
   <div>
@@ -100,7 +100,29 @@
   <p class="text-xs text-slate-500">
     * Ние ще отговорим на посочения телефон/имейл.
   </p>
+</form> -->
+
+<form method="post" class="mt-6 grid gap-3">
+  {% csrf_token %}
+
+  <input name="name" placeholder="Име"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <input name="phone" placeholder="Телефон"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <input type="email" name="email" placeholder="Имейл"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2" />
+
+  <textarea name="message" rows="5" placeholder="Съобщение"
+    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"></textarea>
+
+  <button type="submit"
+    class="rounded-xl bg-slate-900 px-4 py-2 text-white font-semibold hover:bg-slate-800">
+    Изпрати запитване
+  </button>
 </form>
+
 
 
       <!-- WhatsApp/Viber (по желание) -->
