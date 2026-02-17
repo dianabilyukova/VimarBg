@@ -1,107 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bg">
-<head>
-  <meta charset="utf-8" />
-  <meta name="description" content="{% block meta_description %}Каталог със строителни материали. Запитване по телефон, имейл или форма.{% endblock %}">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="{% block meta_description %}Каталог със строителни материали. Запитване по телефон, имейл или форма.{% endblock %}"
+    />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}VimarBg каталог{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}VimarBg каталог{% endblock %}</title>
 
-  <!-- Tailwind (без инсталация) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind (без инсталация) -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  {% block head %}{% endblock %}
-</head>
-<body class="bg-slate-50 text-slate-900">
-  <!-- Top bar -->
-  <div class="bg-gradient-to-r from-slate-900 to-red-700 text-slate-100">
-    <div class="max-w-6xl mx-auto px-4 py-2 text-sm flex items-center justify-between">
-      <div class="opacity-90">Каталог • Бързо запитване • Доставка по заявка</div>
-      <div class="flex gap-3">
-        <a class="hover:underline" href="tel:+359898624530">📞 +359 898 624 530</a>
-        <a class="hover:underline" href="mailto:vimarbulgaria@gmail.com">✉️ vimarbulgaria@gmail.com</a>
+    {% block head %}{% endblock %}
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <!-- Top bar -->
+    <div class="bg-gradient-to-r from-slate-900 to-red-700 text-slate-100">
+      <div
+        class="max-w-6xl mx-auto px-4 py-2 text-sm flex items-center justify-between"
+      >
+        <div class="opacity-90">
+          Каталог • Бързо запитване • Доставка по заявка
+        </div>
+        <div class="flex items-center gap-3 flex-wrap text-sm">
+          <a class="hover:underline whitespace-nowrap" href="tel:+359898624530"
+            >📞 <span class="hidden sm:inline">+359 898 624 530</span></a
+          >
+          <a
+            class="hover:underline break-all"
+            href="mailto:vimarbulgaria@gmail.com"
+            >✉️ <span class="hidden sm:inline">vimarbulgaria@gmail.com</span></a
+          >
+        </div>
+
+        {% comment %}
+        <div class="flex gap-3">
+          <a class="hover:underline" href="tel:+359898624530"
+            >📞 +359 898 624 530</a
+          >
+          <a class="hover:underline" href="mailto:vimarbulgaria@gmail.com"
+            >✉️ vimarbulgaria@gmail.com</a
+          >
+        </div>
+        {% endcomment %}
       </div>
     </div>
-  </div>
 
-  <!-- Header -->
-  <header class="bg-white/80 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-      <a href="{% url 'shop:home' %}" class="font-extrabold text-xl tracking-tight">
-        Vimar<span class="text-red-500">Bg</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a class="hover:text-slate-700" href="{% url 'shop:home' %}">Начало</a>
-        <a class="hover:text-slate-700" href="{% url 'shop:category_list' %}">Категории</a>
-        <a class="hover:text-slate-700" href="{% url 'shop:contact' %}">Контакти</a>
-
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a class="px-3 py-2 rounded-xl bg-slate-600 text-white text-sm font-semibold hover:bg-red-700"
-           href="{% url 'shop:category_list' %}">
-          Разгледай
+    <!-- Header -->
+    <header
+      class="bg-white/80 backdrop-blur border-b border-slate-200 sticky top-0 z-50"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4"
+      >
+        <a
+          href="{% url 'shop:home' %}"
+          class="font-extrabold text-xl tracking-tight"
+        >
+          Vimar<span class="text-red-500">Bg</span>
         </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a class="hover:text-slate-700" href="{% url 'shop:home' %}"
+            >Начало</a
+          >
+          <a class="hover:text-slate-700" href="{% url 'shop:category_list' %}"
+            >Категории</a
+          >
+          <a class="hover:text-slate-700" href="{% url 'shop:contact' %}"
+            >Контакти</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            class="px-3 py-2 rounded-xl bg-slate-600 text-white text-sm font-semibold hover:bg-red-700"
+            href="{% url 'shop:category_list' %}"
+          >
+            Разгледай
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      {% if messages %}
+      <div class="max-w-6xl mx-auto px-4 mt-4 space-y-2">
+        {% for message in messages %}
+        <div
+          class="rounded-2xl p-4 text-sm {% if message.tags == 'success' %} bg-emerald-50 border border-emerald-200 text-emerald-900 {% elif message.tags == 'error' %} bg-rose-50 border border-rose-200 text-rose-900 {% else %} bg-slate-50 border border-slate-200 text-slate-900 {% endif %}"
+        >
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div
+        class="max-w-6xl mx-auto px-4 py-8 text-sm text-slate-600 grid md:grid-cols-3 gap-6"
+      >
+        <div>
+          <div class="font-bold text-slate-900 mb-2">VimarBg</div>
+          <div>Каталог с продукти и бързо запитване.</div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 mb-2">Контакти</div>
+          <div>
+            Тел:
+            <a class="underline" href="tel:+359898624530">+359 898 624 530</a>
+          </div>
+          <div>
+            Имейл:
+            <a class="underline" href="mailto:vimarbulgaria@gmail.com"
+              >vimarbulgaria@gmail.com</a
+            >
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 mb-2">Работно време</div>
+          <div>Пон–Пет: 08:00–18:00</div>
+          <div>Съб: 09:00–14:00</div>
+        </div>
+      </div>
+    </footer>
+    <!-- Floating mobile contact bar -->
+    <div class="fixed bottom-3 left-0 right-0 z-50 md:hidden">
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="grid grid-cols-3 gap-2 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-lg p-2"
+        >
+          <a
+            class="py-3 rounded-xl bg-slate-900 text-white text-center font-semibold"
+            href="tel:+359898624530"
+            >📞 Обади се</a
+          >
+
+          <a
+            class="py-3 rounded-xl bg-white border border-slate-300 text-center font-semibold"
+            href="viber://chat?number=%2B359898624530"
+            >Viber</a
+          >
+
+          <a
+            class="py-3 rounded-xl bg-white border border-slate-300 text-center font-semibold"
+            href="https://wa.me/359898624530?text=Здравейте!%20Интересувам%20се%20от%20продукт%20от%20каталога."
+          >
+            WhatsApp
+          </a>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8">
-    {% if messages %}
-  <div class="max-w-6xl mx-auto px-4 mt-4 space-y-2">
-    {% for message in messages %}
-      <div class="rounded-2xl p-4 text-sm
-        {% if message.tags == 'success' %} bg-emerald-50 border border-emerald-200 text-emerald-900
-        {% elif message.tags == 'error' %} bg-rose-50 border border-rose-200 text-rose-900
-        {% else %} bg-slate-50 border border-slate-200 text-slate-900 {% endif %}">
-        {{ message }}
-      </div>
-    {% endfor %}
-  </div>
-{% endif %}
-
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-4 py-8 text-sm text-slate-600 grid md:grid-cols-3 gap-6">
-      <div>
-        <div class="font-bold text-slate-900 mb-2">VimarBg</div>
-        <div>Каталог с продукти и бързо запитване.</div>
-      </div>
-      <div>
-        <div class="font-bold text-slate-900 mb-2">Контакти</div>
-        <div>Тел: <a class="underline" href="tel:+359898624530">+359 898 624 530</a></div>
-        <div>Имейл: <a class="underline" href="mailto:vimarbulgaria@gmail.com">vimarbulgaria@gmail.com</a></div>
-      </div>
-      <div>
-        <div class="font-bold text-slate-900 mb-2">Работно време</div>
-        <div>Пон–Пет: 08:00–18:00</div>
-        <div>Съб: 09:00–14:00</div>
-      </div>
-    </div>
-  </footer>
-  <!-- Floating mobile contact bar -->
-<div class="fixed bottom-3 left-0 right-0 z-50 md:hidden">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="grid grid-cols-3 gap-2 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-lg p-2">
-      <a class="py-3 rounded-xl bg-slate-900 text-white text-center font-semibold"
-         href="tel:+359898624530">📞 Обади се</a>
-
-      <a class="py-3 rounded-xl bg-white border border-slate-300 text-center font-semibold"
-         href="viber://chat?number=%2B359898624530">Viber</a>
-
-      <a class="py-3 rounded-xl bg-white border border-slate-300 text-center font-semibold"
-         href="https://wa.me/359898624530?text=Здравейте!%20Интересувам%20се%20от%20продукт%20от%20каталога.">
-        WhatsApp
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- Spacer so content isn't covered on mobile -->
-<div class="h-24 md:hidden"></div>
-
-</body>
+    <!-- Spacer so content isn't covered on mobile -->
+    <div class="h-24 md:hidden"></div>
+  </body>
 </html>

@@ -1,81 +1,98 @@
-
-
-{% extends "shop/base.html" %}
-{% block title %}Категории • VimarBg{% endblock %}
-
+{% extends "shop/base.html" %} {% block title %}Категории • VimarBg{% endblock%}
 {% block content %}
-<section class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-red-700 text-white p-8 md:p-10 shadow-xl overflow-hidden relative">
-  <div class="absolute -right-20 -top-20 w-64 h-64 bg-red-500/30 blur-3xl"></div>
-  <div class="absolute -left-24 -bottom-24 w-64 h-64 bg-white/10 blur-3xl"></div>
+<section
+  class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-red-700 text-white p-8 md:p-10 shadow-xl overflow-hidden relative"
+>
+  <div
+    class="absolute -right-20 -top-20 w-64 h-64 bg-red-500/30 blur-3xl"
+  ></div>
+  <div
+    class="absolute -left-24 -bottom-24 w-64 h-64 bg-white/10 blur-3xl"
+  ></div>
 
   <h1 class="text-3xl md:text-4xl font-extrabold">Категории</h1>
-  <p class="mt-2 text-white/85">Избери категория и разгледай наличните продукти.</p>
+  <p class="mt-2 text-white/85">
+    Избери категория и разгледай наличните продукти.
+  </p>
 </section>
 
 <section class="mt-8">
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
     {% for c in categories %}
-      <a href="{% url 'shop:product_list' c.slug %}" class="group">
-        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-lg transition overflow-hidden relative">
-          <!-- accent stripe -->
-          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 to-slate-900"></div>
+    <a href="{% url 'shop:product_list' c.slug %}" class="group">
+      <div
+        class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-lg transition overflow-hidden relative"
+      >
+        <!-- accent stripe -->
+        <div
+          class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 to-slate-900"
+        ></div>
 
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="text-lg font-extrabold text-slate-900 leading-snug">
-                {{ c.name }}
-              </div>
-              <div class="mt-2 text-sm text-slate-600">
-                {% if c.product_count != None %}
-                  {{ c.product_count }} продукта
-                {% else %}
-                  Категория
-                {% endif %}
-              </div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-lg font-extrabold text-slate-900 leading-snug">
+              {{ c.name }}
             </div>
-
-            <div class="shrink-0 rounded-2xl bg-red-50 border border-red-100 px-3 py-2 text-red-700 font-bold group-hover:bg-red-100 transition">
-              →
+            <div class="mt-2 text-sm text-slate-600">
+              {% if c.product_count != None %} {{ c.product_count }} продукта {%
+              else %} Категория {% endif %}
             </div>
           </div>
 
-          <div class="mt-5 flex items-center justify-between">
-            <span class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 transition">
-              Разгледай
-            </span>
-            <span class="text-xs text-slate-500">
-              /category/{{ c.slug }}/
-            </span>
+          <div
+            class="shrink-0 rounded-2xl bg-red-50 border border-red-100 px-3 py-2 text-red-700 font-bold group-hover:bg-red-100 transition"
+          >
+            →
           </div>
         </div>
-      </a>
-    {% empty %}
-      <div class="rounded-3xl bg-white border border-slate-200 p-6 text-slate-600">
-        Няма категории.
+
+        <div class="mt-5 flex items-center justify-between">
+          <span
+            class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 transition"
+          >
+            Разгледай
+          </span>
+          <span class="text-xs text-slate-500"> /category/{{ c.slug }}/ </span>
+        </div>
       </div>
+    </a>
+    {% empty %}
+    <div
+      class="rounded-3xl bg-white border border-slate-200 p-6 text-slate-600"
+    >
+      Няма категории.
+    </div>
     {% endfor %}
   </div>
 </section>
 
 <!-- Optional CTA -->
-<section class="mt-10 rounded-3xl bg-white border border-slate-200 p-7 shadow-sm">
-  <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<section
+  class="mt-10 rounded-3xl bg-white border border-slate-200 p-7 shadow-sm"
+>
+  <div
+    class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+  >
     <div>
       <div class="text-xl font-extrabold">Не намирате това, което търсите?</div>
-      <div class="mt-1 text-slate-600">Пишете ни — ще предложим алтернатива или наличност.</div>
+      <div class="mt-1 text-slate-600">
+        Пишете ни — ще предложим алтернатива или наличност.
+      </div>
     </div>
     <div class="flex gap-3">
-      <a href="tel:+359898624530" class="px-5 py-3 rounded-2xl bg-red-600 text-white font-semibold hover:bg-red-700">
+      <a
+        href="tel:+359898624530"
+        class="px-5 py-3 rounded-2xl bg-red-600 text-white font-semibold hover:bg-red-700"
+      >
         📞 Обади се
       </a>
-      <a href="{% url 'shop:contact' %}" class="px-5 py-3 rounded-2xl bg-white border border-slate-300 font-semibold hover:bg-slate-50">
+      <a
+        href="{% url 'shop:contact' %}"
+        class="px-5 py-3 rounded-2xl bg-white border border-slate-300 font-semibold hover:bg-slate-50"
+      >
         Контакти
       </a>
     </div>
   </div>
 </section>
 {% endblock %}
-
-
-
-
